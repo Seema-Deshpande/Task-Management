@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="container my-3">
+      <header class="text-center mb-3">
+        <h1><i class="bi bi-check-circle"></i> Task Manager</h1>
+        <p>Stay organized and get things done</p>
+      </header>
+
+      <!-- Inline status messages (replaces alerts) -->
+      <div id="statusMessage" class="alert alert-info" role="status" style="display:none"></div>
+
+      <!-- Add Task Section -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <form id="addTaskForm">
+            <div class="input-group mb-3">
+                <input
+                type="text"
+                id="taskInput"
+                class="form-control"
+                placeholder="Enter task title..."
+                required
+              />
+                <select id="taskPriority" class="form-select ms-2" style="max-width:140px">
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+                  <input id="taskDueDate" type="date" class="form-control ms-2" style="max-width:180px" />
+                  <select id="taskRecurrence" class="form-select ms-2" style="max-width:160px">
+                    <option value="none" selected>One-time</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                  <input id="taskTags" type="text" class="form-control ms-2" placeholder="tags (comma separated)" style="max-width:220px" />
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Add
+              </button>
+            </div>
+            <div
+              id="addTaskError"
+              class="alert alert-danger"
+              role="alert"
+              style="display: none"
+            ></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tasks List Section -->
+      <div class="card mb-4">
+        <div
+          class="card-header d-flex justify-content-between align-items-center"
+        >
+          <h5 class="mb-0"><i class="bi bi-list-task"></i> Tasks</h5>
+          <span id="taskCount" class="badge bg-light text-dark">0 tasks</span>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <div class="d-flex gap-2">
+              <input id="searchInput" type="search" class="form-control" placeholder="Search tasks, tags, or priority..." />
+              <select id="filterStatus" class="form-select" style="max-width:160px">
+                <option value="all">All status</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+              </select>
+              <select id="filterPriority" class="form-select" style="max-width:140px">
+                <option value="all">All priority</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <input id="filterTag" type="text" class="form-control" placeholder="Filter tag" style="max-width:160px" />
+            </div>
+          </div>
+          <div id="tasksList">
+            <div class="empty-state">
+              <i class="bi bi-inbox"></i>
+              <p>No tasks available. Add your first task above!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div
+        class="d-flex gap-2 justify-content-center flex-wrap"
+        style="gap: 0.5rem"
+      >
+        <button id="saveBtn" class="btn btn-primary">
+          <i class="bi bi-download"></i> Save
+        </button>
+        <button id="loadBtn" class="btn btn-secondary">
+          <i class="bi bi-upload"></i> Load
+        </button>
+        <button id="clearBtn" class="btn btn-danger">
+          <i class="bi bi-trash"></i> Clear
+        </button>
+        <button id="undoBtn" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-counterclockwise"></i> Undo
+        </button>
+        <button id="completeSelectedBtn" class="btn btn-success">
+          <i class="bi bi-check2-square"></i> Complete Selected
+        </button>
+        <button id="deleteSelectedBtn" class="btn btn-warning">
+          <i class="bi bi-trash"></i> Delete Selected
+        </button>
+        <button id="exportBtn" class="btn btn-info">
+          <i class="bi bi-box-arrow-up-right"></i> Export JSON
+        </button>
+        <label class="btn btn-secondary mb-0" for="importJsonInput">
+          <i class="bi bi-box-arrow-in-down"></i> Import JSON
+        </label>
+        <input id="importJsonInput" type="file" accept="application/json" style="display:none" />
+      </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="index.js"></script>
+  </body>
+</html>
